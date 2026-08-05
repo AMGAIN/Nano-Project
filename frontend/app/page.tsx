@@ -33,78 +33,226 @@ export default function Home() {
   const percentage1 = (sensor.value1 / 1023) * 100;
   const percentage2 = (sensor.value2 / 1023) * 100;
 
+  // Potentiometer 1 controls theme brightness
+  const brightness = sensor.value1 / 1023;
+
+  const bgShade = Math.round(15 + brightness * 240);
+
+  const bgColor = `rgb(${bgShade}, ${bgShade}, ${bgShade})`;
+
+  const cardColor =
+    brightness > 0.5
+      ? 'rgba(255,255,255,0.75)'
+      : 'rgba(20,20,20,0.75)';
+
+  const textColor = brightness > 0.5 ? '#111827' : '#F8FAFC';
+
+  const secondaryText = brightness > 0.5 ? '#475569' : '#CBD5E1';
+
+  const borderColor =
+    brightness > 0.5
+      ? 'rgba(0,0,0,0.08)'
+      : 'rgba(255,255,255,0.08)';
+
+  const icon =
+    brightness < 0.3 ? '🌙' : brightness < 0.7 ? '🌤️' : '☀️';
+
   return (
-    <main className="min-h-screen bg-slate-100 flex items-center justify-center p-6">
-      <div className="w-full max-w-4xl">
-        <div className="bg-white rounded-3xl shadow-xl p-8 border">
-          <h1 className="text-4xl font-bold text-center text-slate-800 mb-2">
-            Arduino Live Dashboard
-          </h1>
+    <main
+      className="min-h-screen flex items-center justify-center p-6 transition-all duration-500"
+      style={{
+        backgroundColor: bgColor,
+        color: textColor,
+      }}
+    >
+      <div className="w-full max-w-6xl">
+        <div
+          className="rounded-3xl shadow-2xl backdrop-blur-xl p-8 md:p-10 border transition-all duration-500"
+          style={{
+            backgroundColor: cardColor,
+            borderColor,
+          }}
+        >
+          {/* Header */}
+          <div className="text-center mb-10">
+            <div className="text-7xl mb-4">{icon}</div>
 
-          <p className="text-center text-slate-500 mb-10">
-            Real-time potentiometer monitoring
-          </p>
+            <h1 className="text-5xl font-bold mb-3">
+              Smart Theme Controller
+            </h1>
 
-          <div className="grid md:grid-cols-2 gap-6">
+            <p
+              className="text-lg"
+              style={{ color: secondaryText }}
+            >
+              Rotate Potentiometer 1 to control the website theme
+              brightness in real time
+            </p>
+          </div>
+
+          {/* Main Grid */}
+          <div className="grid md:grid-cols-2 gap-8">
             {/* Potentiometer 1 */}
-            <div className="bg-slate-50 rounded-2xl p-6 border">
-              <h2 className="text-lg font-semibold text-slate-600 mb-4">
-                Potentiometer 1
+            <div
+              className="rounded-2xl p-8 border transition-all"
+              style={{
+                borderColor,
+              }}
+            >
+              <h2
+                className="text-xl font-semibold mb-4"
+                style={{ color: secondaryText }}
+              >
+                Theme Brightness Controller
               </h2>
 
-              <div className="text-5xl font-bold text-blue-600 mb-4">
-                {sensor.value1}
+              <div className="text-7xl font-bold text-yellow-500 mb-4">
+                {percentage1.toFixed(0)}%
               </div>
 
-              <div className="w-full h-4 bg-slate-200 rounded-full overflow-hidden">
+              <div className="w-full h-6 bg-slate-300 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-blue-500 transition-all duration-300"
-                  style={{ width: `${percentage1}%` }}
+                  className="h-full bg-yellow-400 transition-all duration-300"
+                  style={{
+                    width: `${percentage1}%`,
+                  }}
                 />
               </div>
 
-              <p className="mt-3 text-slate-500">
-                {percentage1.toFixed(1)}%
-              </p>
+              <div className="mt-6">
+                <p
+                  className="text-sm"
+                  style={{ color: secondaryText }}
+                >
+                  Raw Value
+                </p>
+
+                <p className="text-3xl font-bold">
+                  {sensor.value1}
+                </p>
+              </div>
             </div>
 
             {/* Potentiometer 2 */}
-            <div className="bg-slate-50 rounded-2xl p-6 border">
-              <h2 className="text-lg font-semibold text-slate-600 mb-4">
+            <div
+              className="rounded-2xl p-8 border transition-all"
+              style={{
+                borderColor,
+              }}
+            >
+              <h2
+                className="text-xl font-semibold mb-4"
+                style={{ color: secondaryText }}
+              >
                 Potentiometer 2
               </h2>
 
-              <div className="text-5xl font-bold text-emerald-600 mb-4">
+              <div className="text-7xl font-bold text-emerald-500 mb-4">
                 {sensor.value2}
               </div>
 
-              <div className="w-full h-4 bg-slate-200 rounded-full overflow-hidden">
+              <div className="w-full h-6 bg-slate-300 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-emerald-500 transition-all duration-300"
-                  style={{ width: `${percentage2}%` }}
+                  style={{
+                    width: `${percentage2}%`,
+                  }}
                 />
               </div>
 
-              <p className="mt-3 text-slate-500">
-                {percentage2.toFixed(1)}%
-              </p>
+              <div className="mt-6">
+                <p
+                  className="text-sm"
+                  style={{ color: secondaryText }}
+                >
+                  Percentage
+                </p>
+
+                <p className="text-3xl font-bold">
+                  {percentage2.toFixed(1)}%
+                </p>
+              </div>
             </div>
           </div>
 
-          {/* Summary */}
-          <div className="mt-8 grid grid-cols-2 gap-4">
-            <div className="bg-blue-50 rounded-xl p-4 border border-blue-100">
-              <p className="text-sm text-slate-500">Sensor 1 Voltage</p>
-              <p className="text-2xl font-bold text-blue-600">
+          {/* Stats */}
+          <div className="grid md:grid-cols-3 gap-6 mt-8">
+            <div
+              className="rounded-2xl p-6 border"
+              style={{
+                borderColor,
+              }}
+            >
+              <p
+                className="text-sm mb-2"
+                style={{ color: secondaryText }}
+              >
+                Theme Voltage
+              </p>
+
+              <p className="text-3xl font-bold text-yellow-500">
                 {((sensor.value1 / 1023) * 5).toFixed(2)}V
               </p>
             </div>
 
-            <div className="bg-emerald-50 rounded-xl p-4 border border-emerald-100">
-              <p className="text-sm text-slate-500">Sensor 2 Voltage</p>
-              <p className="text-2xl font-bold text-emerald-600">
+            <div
+              className="rounded-2xl p-6 border"
+              style={{
+                borderColor,
+              }}
+            >
+              <p
+                className="text-sm mb-2"
+                style={{ color: secondaryText }}
+              >
+                Sensor 2 Voltage
+              </p>
+
+              <p className="text-3xl font-bold text-emerald-500">
                 {((sensor.value2 / 1023) * 5).toFixed(2)}V
               </p>
+            </div>
+
+            <div
+              className="rounded-2xl p-6 border"
+              style={{
+                borderColor,
+              }}
+            >
+              <p
+                className="text-sm mb-2"
+                style={{ color: secondaryText }}
+              >
+                Theme State
+              </p>
+
+              <p className="text-3xl font-bold">
+                {brightness < 0.3
+                  ? 'Dark'
+                  : brightness < 0.7
+                  ? 'Balanced'
+                  : 'Light'}
+              </p>
+            </div>
+          </div>
+
+          {/* Theme Preview */}
+          <div className="mt-10">
+            <h2
+              className="text-xl font-semibold mb-4 text-center"
+              style={{ color: secondaryText }}
+            >
+              Live Theme Preview
+            </h2>
+
+            <div className="flex justify-center">
+              <div
+                className="w-72 h-40 rounded-2xl shadow-lg border transition-all duration-500"
+                style={{
+                  backgroundColor: bgColor,
+                  borderColor,
+                }}
+              />
             </div>
           </div>
         </div>
